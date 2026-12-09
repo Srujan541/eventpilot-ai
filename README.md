@@ -88,7 +88,8 @@ EventPilot AI is deployed on Vercel.
 
 To deploy your own version:
 
-1. Import the GitHub repository into Vercel.
+1. Import the GitHub repository into Veps://eventpilot-ai-one.vercel.app
+- **Source Code:** rcel.
 2. Configure `GEMINI_API_KEY` in Project Settings → Environment Variables.
 3. Select the required deployment environments.
 4. Deploy the application.
@@ -98,8 +99,7 @@ Never commit `.env.local` or expose your Gemini API key.
 
 ## Project Links
 
-- **Live Demo:** https://eventpilot-ai-one.vercel.app
-- **Source Code:** https://github.com/Srujan541/eventpilot-ai
+- **Live Demo:** htthttps://github.com/Srujan541/eventpilot-ai
 
 ---
 
