@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EventPilot AI — The Agent Trio – AI Event Planner
 
-## Getting Started
+**EventPilot AI** is a dark-themed SaaS command center powered by three collaborating AI agents built with **Next.js App Router, TypeScript, Tailwind CSS, Zod, Lucide React, and the Google Gemini API**, ready for **Netlify** deployment.
 
-First, run the development server:
+## The Agent Trio Architecture
+
+1. **MASTERMIND (`src/lib/agents/mastermind.ts`)**: Decomposes an event brief into prioritized workstreams (`Pre-Event`, `Setup`, `Live Operations`, `Teardown`), owner roles, and an acyclic task dependency graph.
+2. **WORKHORSE (`src/lib/agents/workhorse.ts`)**: Converts Mastermind's tasks into a chronological run-of-show timeline, an INR budget breakdown (with Contingency Reserve), and an interactive execution checklist.
+3. **DEVIL'S ADVOCATE (`src/lib/agents/devils-advocate.ts`)**: Stress-tests the draft plan for budget overruns, schedule conflicts, and missing operational tasks. When issues are flagged, it triggers a **Workhorse Revision Pass** (`src/lib/agents/orchestrator.ts`) before locking the final blueprint.
+
+## Key Features
+
+- **Portfolio KPI Dashboard**: Live tracking of Total Events, Budget Managed (INR), Tasks Completed, and Active Agents.
+- **Mission Briefing Form**: Zod-validated inputs for Event Name, Event Type, Date, Budget in INR, and Expected Guests, plus quick-fill presets.
+- **Interactive Results Dashboard**:
+  - Real-time Agent Execution Status & Mastermind Task Dependency Graph
+  - Event Timeline with stage, duration, and owner tags
+  - Interactive SVG Budget Donut Visualization & Remaining Budget Tracker
+  - Interactive Checklist with live KPI sync, filters, and custom task creation
+  - Devil's Advocate Risk Report with severity badges and applied revision summary
+- **Secure API & Demo Fallback**: Gemini runs strictly on the server via `/api/plan` and `/api/plan/stream`. If `GEMINI_API_KEY` is unavailable or unreachable, the app switches seamlessly to `src/lib/data/demo-plans.ts`.
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env.local
+# Optional: set GEMINI_API_KEY in .env.local for live Gemini synthesis
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production Build & Netlify Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy directly to **Netlify** using `netlify.toml` (`@netlify/plugin-nextjs`). Configure `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) inside **Netlify Site Settings → Environment Variables**.
